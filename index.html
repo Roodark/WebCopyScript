@@ -23,17 +23,24 @@ body{
   padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
 }
 .poster{
-  position:relative; width:100%; max-width:560px; overflow:hidden; isolation:isolate;
+  position:relative; width:100%; max-width:560px; overflow:clip; isolation:isolate;
   border-radius:22px; border:1px solid rgba(179,107,255,.35);
   background:var(--bg); box-shadow:0 0 60px rgba(120,40,255,.35);
   padding:18px 16px 26px;
 }
-.bg{position:absolute;inset:0;z-index:-2;background:#12062a center top/cover no-repeat}
-.poster::before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:
+/* พื้นหลัง: สูงเท่าจอและตรึงไว้ (sticky) ภาพจึงไม่ยืดตามความสูงของหน้า */
+.bg{position:absolute;inset:0;z-index:-2}
+.bg::before{
+  content:"";position:sticky;top:0;display:block;
+  height:100vh;height:100svh;
+  background-color:#12062a;
+  background-image:
     radial-gradient(120% 40% at 70% 0%,rgba(139,47,255,.30),transparent 70%),
-    linear-gradient(180deg,rgba(6,2,15,.35) 0%,rgba(6,2,15,.82) 38%,rgba(6,2,15,.94) 100%);
+    linear-gradient(180deg,rgba(6,2,15,.35) 0%,rgba(6,2,15,.82) 38%,rgba(6,2,15,.94) 100%),
+    var(--bgimg,none);
+  background-position:center,center,center top;
+  background-size:100% 100%,100% 100%,cover;
+  background-repeat:no-repeat;
 }
 .top{
   display:flex;align-items:center;gap:12px;padding:8px 14px;
@@ -603,7 +610,7 @@ window.avatarReady=loadFirst([CONFIG.avatar,"avatar.png","Avatar.PNG","avatar.jp
   const l=$("ldAvatar"); l.src=src; $("ldCrown").classList.add("has");
 });
 loadFirst([CONFIG.background,"Background.png","background.jpg","Background.jpg",REPO_RAW+"background.png"]).then(src=>{
-  if(src) $("bg").style.backgroundImage=`url("${src}")`;
+  if(src) $("bg").style.setProperty("--bgimg",`url("${src}")`);
 });
 
 /* สร้างประกายลอยรอบตัวละคร */
