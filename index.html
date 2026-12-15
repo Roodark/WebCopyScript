@@ -596,7 +596,7 @@ function loadFirst(list){
     })(0);
   });
 }
-const REPO_RAW="https://raw.githubusercontent.com/Roodark/Profile/main/";
+const REPO_RAW="https://raw.githubusercontent.com/Roodark/WebCopyScript/main/";
 window.avatarReady=loadFirst([CONFIG.avatar,"avatar.png","Avatar.PNG","avatar.jpg","avatar.webp",REPO_RAW+"Avatar.png"]).then(src=>{
   if(!src){ console.warn("โหลดรูป avatar ไม่ได้ ตรวจชื่อไฟล์ใน CONFIG.avatar"); return; }
   const a=$("avatar"); a.src=src; a.classList.add("on");
@@ -619,23 +619,6 @@ loadFirst([CONFIG.background,"Background.png","background.jpg","Background.jpg",
       + `animation-delay:${(Math.random()*5).toFixed(2)}s`;
     box.appendChild(s);
   }
-})();
-
-/* เอียงตัวละครตามตำแหน่งนิ้วหรือเมาส์ */
-(function(){
-  const stage = $("stage"), tilt = $("tilt");
-  const move = (x,y)=>{
-    const r = stage.getBoundingClientRect();
-    const px = Math.max(-1,Math.min(1,(x-r.left)/r.width*2-1));
-    const py = Math.max(-1,Math.min(1,(y-r.top)/r.height*2-1));
-    tilt.style.setProperty("--ry",(px*14)+"deg");
-    tilt.style.setProperty("--rx",(-py*10)+"deg");
-  };
-  const reset = ()=>{ tilt.style.setProperty("--ry","0deg"); tilt.style.setProperty("--rx","0deg"); };
-  window.addEventListener("pointermove",e=>move(e.clientX,e.clientY),{passive:true});
-  window.addEventListener("pointerleave",reset);
-  window.addEventListener("pointerup",e=>{ if(e.pointerType!=="mouse") reset(); });
-  window.addEventListener("blur",reset);
 })();
 
 /* เอฟเฟกต์ตอนแตะ: วงคลื่น + ประกาย และตัวละครเด้งเมื่อแตะที่ตัว */
