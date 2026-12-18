@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XeRo2 ScriptElite | Profile XeRo2</title>
-<link rel="preload" as="image" href="Avatar.png">
+<link rel="preload" as="image" href="avatar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,500;0,700;1,800&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@ body{
   background-color:#111111;filter:grayscale(1);
   background-image:
     radial-gradient(120% 40% at 70% 0%,rgba(150,150,150,.30),transparent 70%),
-    linear-gradient(180deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,.82) 38%,rgba(5,5,5,.94) 100%),
+    linear-gradient(180deg,rgba(5,5,5,.10) 0%,rgba(5,5,5,.38) 45%,rgba(5,5,5,.62) 100%),
     var(--bgimg,none);
   background-position:center,center,center top;
   background-size:100% 100%,100% 100%,cover;
@@ -279,7 +279,7 @@ body.ready .rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) backwards;animatio
 /* loading screen */
 .loader{
   position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-  background:radial-gradient(circle at 50% 40%,#2a2a2a 0%,#0a0a0a 55%,#050505 100%);
+  background-color:#050505;background-image:linear-gradient(180deg,rgba(5,5,5,.45),rgba(5,5,5,.72)),var(--ldbg,url("background.png")),radial-gradient(circle at 50% 40%,#2a2a2a 0%,#0a0a0a 55%,#050505 100%);background-position:center,center top,center;background-size:100% 100%,cover,100% 100%;background-repeat:no-repeat;
   transition:opacity .7s ease,transform .7s ease,visibility .7s;
 }
 .loader.done{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
@@ -570,7 +570,7 @@ const CONFIG = {
   statusText: "พร้อมใช้งาน",
   verified: true,
   online: true,
-  avatar: "Avatar.png",
+  avatar: "avatar.png",
   background: "background.png",
   script: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/Roodark/MyScript/refs/heads/main/ScriptElite"))()'
 };
@@ -604,12 +604,13 @@ function loadFirst(list){
   });
 }
 const REPO_RAW="https://raw.githubusercontent.com/Roodark/WebCopyScript/main/";
-window.avatarReady=loadFirst([CONFIG.avatar,"avatar.png","Avatar.PNG","avatar.jpg","avatar.webp",REPO_RAW+"Avatar.png"]).then(src=>{
+window.avatarReady=loadFirst([CONFIG.avatar,"avatar.png","Avatar.PNG","avatar.jpg","avatar.webp",REPO_RAW+"avatar.png"]).then(src=>{
   if(!src){ console.warn("โหลดรูป avatar ไม่ได้ ตรวจชื่อไฟล์ใน CONFIG.avatar"); return; }
   const a=$("avatar"); a.src=src; a.classList.add("on");
   const l=$("ldAvatar"); l.src=src; $("ldCrown").classList.add("has");
 });
 loadFirst([CONFIG.background,"Background.png","background.jpg","Background.jpg",REPO_RAW+"background.png"]).then(src=>{
+  if(src) document.documentElement.style.setProperty("--ldbg",`url("${src}")`);
   if(src) $("bg").style.setProperty("--bgimg",`url("${src}")`);
 });
 
