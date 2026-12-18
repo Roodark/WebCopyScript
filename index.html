@@ -90,13 +90,9 @@ body{
   animation:rise linear infinite;
 }
 .tilt{
-  position:absolute;inset:-25% -8% 0 -8%;z-index:2;pointer-events:none;
+  position:absolute;inset:-25% -8% 0 -8%;z-index:5;pointer-events:none;
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .15s ease-out;
-  -webkit-mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 79%,transparent 79.6%);
-  -webkit-mask-size:100% 60%,86.2% 80%;-webkit-mask-position:top,50% 100%;-webkit-mask-repeat:no-repeat;
-  mask-image:linear-gradient(#000,#000),radial-gradient(circle closest-side at 50% 50%,#000 79%,transparent 79.6%);
-  mask-size:100% 60%,86.2% 80%;mask-position:top,50% 100%;mask-repeat:no-repeat;
 }
 .float{position:absolute;inset:20% 6.9% 0 6.9%;animation:float 4.2s ease-in-out infinite;transform-origin:50% 90%}
 .avatar{
@@ -338,7 +334,7 @@ body.ready .rise{animation:rise .85s cubic-bezier(.2,.8,.2,1) backwards;animatio
   position:absolute;inset:-3%;border-radius:50%;z-index:1;border:2px dashed rgba(210,210,210,.5);
   animation:spin 22s linear infinite reverse;
 }
-.orbit{position:absolute;inset:3%;z-index:3;border-radius:50%;pointer-events:none;animation:spin 7s linear infinite}
+.orbit{position:absolute;inset:3%;z-index:1;border-radius:50%;pointer-events:none;animation:spin 7s linear infinite}
 .orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px var(--violet-hi)}
 .orbit.r2{inset:-3%;animation-duration:11s;animation-direction:reverse}
 .orbit.r2 i{width:7px;height:7px;margin-left:-3.5px;top:-3.5px;background:#e8e8e8}
